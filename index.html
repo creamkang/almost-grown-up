@@ -5,18 +5,18 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>어른력 퀴즈</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <style>
 /* VOICE: 다정하고 장난스러운, 잔소리 아닌 놀이. 뼈 있는 한마디
    IDEA: 어른력 퀴즈 — 테마마다 캐릭터가 자라는 생활 퀴즈 4종
    PICTURE: 화분(잎), 꼬마 집(창문 불빛), 알(스스로 깨기), 돼지 저금통(동전)
-   COLOUR and TYPE: 버터 노랑 바탕 + 테마별 포인트색 / Jua + Gowun Dodum
+   COLOUR and TYPE: 종이 베이지 바탕 + 테마별 포인트색 / Do Hyeon + Noto Sans KR
    LAYOUT: 첫 화면 테마 카드 4장, 퀴즈는 캐릭터 옆·위에 상황 카드 */
-:root{color-scheme:light dark;--bg:light-dark(#fff6d9,#2a2418);--card:light-dark(#ffffff,#3a3222);--ink:light-dark(#3d3020,#fbf1dc);--soft:light-dark(#8a7556,#c9b48e);--line:light-dark(#f0e2bd,#4d4330);--good:light-dark(#e6f6dd,#2f4a28);--bad:light-dark(#ffe6e8,#4d2c30);--okc:light-dark(#4f9e40,#7dcc6a);--noc:light-dark(#f2789a,#ff9fb4);--pink:light-dark(#ff8fa8,#ff9fb4);--acc:#4f9e40}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:light-dark(#efe8da,#efe8da);--card:light-dark(#fffdf8,#fffdf8);--ink:light-dark(#3d3020,#fbf1dc);--soft:light-dark(#8a7556,#c9b48e);--line:light-dark(#e2d7c0,#e2d7c0);--good:light-dark(#e6f6dd,#2f4a28);--bad:light-dark(#ffe6e8,#4d2c30);--okc:light-dark(#4f9e40,#7dcc6a);--noc:light-dark(#f2789a,#ff9fb4);--pink:light-dark(#ff8fa8,#ff9fb4);--acc:#4f9e40;--halo:light-dark(rgba(0,0,0,0),rgba(255,240,210,.45))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
-h1,h2,h3,.jua{font-family:Jua,"Gowun Dodum",sans-serif;font-weight:400;line-height:1.15;text-wrap:balance;margin:0}
+body{margin:0;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .28 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");color:var(--ink);font:17px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3,.jua{font-family:"Do Hyeon","Noto Sans KR",sans-serif;font-weight:400;line-height:1.15;text-wrap:balance;margin:0}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -27,23 +27,26 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 .wrap{max-width:1000px;margin:0 auto;padding:clamp(20px,4vw,48px) max(5vw,16px) 48px}
 .hero{text-align:center;margin-bottom:clamp(22px,4vw,40px)}
 .hero h1{font-size:clamp(42px,8vw,64px);color:var(--ink)}
-.hero p{font-family:Jua,sans-serif;font-size:clamp(20px,3vw,26px);color:var(--soft);margin:10px 0 0}
+.hero p{font-family:"Do Hyeon",sans-serif;font-size:clamp(20px,3vw,26px);color:var(--soft);margin:10px 0 0}
 .themes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3.4vw,32px);max-width:760px;margin:0 auto}
 .tcard{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;background:var(--card);border:0;border-radius:26px;padding:18px 16px 22px;box-shadow:0 6px 0 var(--line);transition:transform .15s}
 .tcard:hover{transform:translateY(-4px)}
 .tcard svg{width:130px;height:auto}
 .tcard h2{font-size:24px;color:var(--a)}
 .tcard p{margin:0;font-size:15px;color:var(--soft)}
-.tcard .n{font-family:Jua,sans-serif;font-size:15px;background:var(--a);color:#fff;border-radius:99px;padding:2px 12px;margin-top:4px}
+.tcard .n{font-family:"Do Hyeon",sans-serif;font-size:15px;background:var(--a);color:#fff;border-radius:99px;padding:2px 12px;margin-top:4px}
 .tcard h2{word-break:keep-all}
 @media(max-width:480px){.tcard{padding:14px 8px 18px}.tcard svg{width:96px}.tcard h2{font-size:18px}.tcard p{font-size:13px}}
 .stage{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(20px,4vw,44px);align-items:start}
 .charbox{position:sticky;top:20px;text-align:center}
 .charbox svg{width:100%;max-width:280px;height:auto;display:block;margin:0 auto}
-.count{font-family:Jua,sans-serif;font-size:20px;color:var(--acc);margin-top:4px}
+.count{font-family:"Do Hyeon",sans-serif;font-size:20px;color:var(--acc);margin-top:4px}
 .panel{background:var(--card);border-radius:28px;padding:clamp(20px,3.4vw,36px);box-shadow:0 6px 0 var(--line)}
-.tag{display:inline-block;background:var(--acc);color:#fff;font-family:Jua,sans-serif;font-size:16px;padding:4px 14px;border-radius:99px;margin-bottom:12px}
-.back{background:none;border:0;color:var(--soft);font-size:15px;padding:8px 0;margin-bottom:6px;min-height:44px}
+.tag{display:inline-block;background:var(--acc);color:#fff;font-family:"Do Hyeon",sans-serif;font-size:16px;padding:4px 14px;border-radius:99px;margin-bottom:12px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:clamp(16px,3vw,28px);padding-bottom:14px;border-bottom:2px dashed var(--line)}
+.back{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;background:var(--card);border:2.5px solid #33281f;border-radius:99px;font-family:"Do Hyeon",sans-serif;font-size:17px;box-shadow:0 3px 0 #33281f;transition:transform .1s}
+.back:hover{transform:translateY(-1px)}.back:active{transform:translateY(2px);box-shadow:0 1px 0 #33281f}
+.crumb{font-family:"Do Hyeon",sans-serif;font-size:17px;color:var(--soft)}
 .dots{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
 .dots i{width:22px;height:8px;border-radius:9px;background:var(--line)}
 .dots i.ok{background:var(--okc)}.dots i.no{background:var(--noc)}.dots i.now{background:var(--soft)}
@@ -54,7 +57,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 .opts{display:grid;gap:10px}
 .opt{display:flex;gap:12px;align-items:flex-start;text-align:start;background:transparent;border:2.5px solid var(--line);border-radius:18px;padding:14px 16px;min-height:52px;transition:transform .15s,border-color .15s}
 .opts:not(.done) .opt:hover{border-color:var(--acc);transform:translateY(-2px)}
-.opt b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-family:Jua,sans-serif;font-weight:400}
+.opt b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-family:"Do Hyeon",sans-serif;font-weight:400}
 .opts.done .opt{opacity:.6}
 .opts.done .opt.pick,.opts.done .opt.show,.opts.done .opt.peek{opacity:1}
 .opt.pick.y{border-color:var(--okc);background:var(--good)}.opt.pick.y b{background:var(--okc);color:#fff}
@@ -65,37 +68,72 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 .fb.y{background:var(--good)}.fb.n{background:var(--bad)}
 .fb h3{font-size:22px;margin-bottom:8px}
 .fb p{margin:6px 0}
-.who{font-size:16px}.who span{font-family:Jua,sans-serif;color:var(--acc);margin-inline-end:4px}
+.who{font-size:16px}.who span{font-family:"Do Hyeon",sans-serif;color:var(--acc);margin-inline-end:4px}
 .say{background:var(--card);border-radius:14px;padding:10px 14px;margin-top:10px}
 .hint{font-size:15px;color:var(--soft);margin:14px 0 0}
 .peekbox{margin-top:12px;border:2.5px dashed var(--line);border-radius:18px;padding:14px 18px;animation:pop .3s ease}
 .peekbox h3{font-size:19px;margin-bottom:6px}.peekbox p{margin:4px 0;font-size:16px}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border:0;border-radius:99px;background:var(--acc);color:#fff;font-family:Jua,sans-serif;font-size:20px;box-shadow:0 4px 0 color-mix(in srgb,var(--acc) 65%,#000);transition:transform .1s}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border:0;border-radius:99px;background:var(--acc);color:#fff;font-family:"Do Hyeon",sans-serif;font-size:20px;box-shadow:0 4px 0 color-mix(in srgb,var(--acc) 65%,#000);transition:transform .1s}
 .btn:active{transform:translateY(3px);box-shadow:0 1px 0 color-mix(in srgb,var(--acc) 65%,#000)}
 .btn.ghost{background:transparent;color:var(--ink);border:2.5px solid var(--line);box-shadow:none}
 .note{font-size:14px;color:var(--soft);margin:30px auto 0;max-width:640px;text-align:center;border-top:2px dashed var(--line);padding-top:16px}
+.msg{max-width:760px;margin:clamp(28px,5vw,48px) auto 0;background:var(--card);border-radius:28px;padding:clamp(20px,3.4vw,32px);box-shadow:0 6px 0 var(--line)}
+.msg h2{font-size:clamp(22px,3.4vw,28px)}
+.msg .sub{color:var(--soft);font-size:15px;margin:6px 0 18px}
+.fld{display:grid;gap:6px;margin-bottom:16px}
+.fld>label,.fld>span{font-family:"Do Hyeon",sans-serif;font-size:17px}
+.fld input,.fld select,.fld textarea{font:16px/1.6 "Noto Sans KR",sans-serif;color:var(--ink);background:var(--bg);border:2.5px solid var(--line);border-radius:14px;padding:10px 14px;min-height:48px;width:100%}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:none;border-color:#33281f}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 16px;border:2.5px solid var(--line);border-radius:99px;background:transparent;font-family:"Do Hyeon",sans-serif;font-size:16px}
+.chip[aria-pressed=true]{border-color:#33281f;background:#ffe07a}
+.fld textarea{min-height:130px;resize:vertical}
+.copyrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.copyrow .ok{font-family:"Do Hyeon",sans-serif;color:#4f9e40;opacity:0;transition:opacity .2s}.copyrow .ok.on{opacity:1}
+.priv{font-size:13px;color:var(--soft);margin:12px 0 0}
+@media(max-width:520px){.row2{grid-template-columns:minmax(0,1fr)}}
+.foot{text-align:center;font-family:"Do Hyeon",sans-serif;font-size:14px;color:var(--soft);padding:8px 16px 36px}
 .talk{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
 .talk li{background:var(--bg);border-radius:14px;padding:10px 14px}
 .review{margin-top:20px}
 .review details{border-top:2px dashed var(--line);padding:10px 0}
-.review summary{cursor:pointer;font-family:Jua,sans-serif;font-size:18px;min-height:32px}
+.review summary{cursor:pointer;font-family:"Do Hyeon",sans-serif;font-size:18px;min-height:32px}
 .review p{margin:6px 0;font-size:16px}
 @keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
 @keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
 .sway{transform-origin:100px 160px;animation:sway 3.5s ease-in-out infinite}
 .think{opacity:0;transition:opacity .25s;pointer-events:none}
 .think text:first-child{animation:bob 1.2s ease-in-out infinite}
-.body{transform-origin:100px 210px;transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
-#char.tilt .body{transform:rotate(-8deg)}
+.bd{transform-box:fill-box;transform-origin:50% 100%}
+.sh{transform-box:fill-box;transform-origin:50% 50%}
+svg[data-m=calm] .bd{animation:float 3s ease-in-out infinite}
+svg[data-m=calm] .sh{animation:shf 3s ease-in-out infinite}
+svg[data-m=happy] .bd{animation:jump .9s cubic-bezier(.3,.7,.4,1) 1,floatH 1.6s ease-in-out .9s infinite}
+svg[data-m=happy] .sh{animation:shj .9s ease 1,shfH 1.6s ease-in-out .9s infinite}
+svg[data-m=sad] .bd{animation:droop .7s ease-out forwards,sadf 4s ease-in-out .7s infinite}
+svg[data-m=sad] .sh{animation:shd .7s ease-out forwards}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes shf{0%,100%{transform:scaleX(1);opacity:1}50%{transform:scaleX(.82);opacity:.7}}
+@keyframes jump{0%{transform:translateY(0) scale(1)}15%{transform:translateY(4px) scale(1.12,.86)}45%{transform:translateY(-42px) scale(.92,1.1)}70%{transform:translateY(2px) scale(1.1,.9)}85%{transform:translateY(-8px) scale(1)}100%{transform:translateY(-4px)}}
+@keyframes floatH{0%,100%{transform:translateY(-4px) rotate(0)}25%{transform:translateY(-14px) rotate(-3deg)}75%{transform:translateY(-14px) rotate(3deg)}}
+@keyframes shj{0%,100%{transform:scaleX(1)}45%{transform:scaleX(.6);opacity:.5}70%{transform:scaleX(1.1)}}
+@keyframes shfH{0%,100%{transform:scaleX(.92)}25%,75%{transform:scaleX(.75)}}
+@keyframes droop{0%{transform:translateY(-6px)}60%{transform:translateY(10px) scale(1.06,.88) rotate(-4deg)}100%{transform:translateY(8px) scale(1.03,.93) rotate(-3deg)}}
+@keyframes sadf{0%,100%{transform:translateY(8px) scale(1.03,.93) rotate(-3deg)}50%{transform:translateY(5px) scale(1.02,.95) rotate(-5deg)}}
+@keyframes shd{to{transform:scaleX(1.15)}}
+#char svg,.tcard svg{overflow:visible;filter:drop-shadow(0 0 1.6px var(--halo));transform-origin:50% 90%;transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+#char.tilt svg{transform:rotate(-8deg)}
 .pet{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-@media(hover:hover){.pet:hover .think,.tcard:hover .think{opacity:1}.pet:hover .body,.tcard:hover .body{animation:ponder 1.4s ease-in-out infinite}}
-.pet.ponder .think{opacity:1}.pet.ponder .body{animation:ponder 1.4s ease-in-out infinite}
+@media(hover:hover){.pet:hover .think,.tcard:hover .think{opacity:1}.pet:hover svg,.tcard:hover svg{animation:ponder 1.4s ease-in-out infinite}}
+.pet.ponder .think{opacity:1}.pet.ponder svg{animation:ponder 1.4s ease-in-out infinite}
 @keyframes ponder{0%,100%{transform:rotate(0)}30%{transform:rotate(-7deg)}70%{transform:rotate(5deg)}}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 @media(max-width:700px){.stage{grid-template-columns:minmax(0,1fr)}.charbox{position:static}.charbox svg{max-width:180px}}
 </style>
 <main class="wrap" id="app"></main>
+<footer class="foot">© 2026 우리 집 어른력 연구소</footer>
 <script>
 {
 const T=[
@@ -349,76 +387,98 @@ const T=[
 
 const app=document.getElementById("app");
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let th=null,i=0,score=0,res=[],answered=false,firstOk=false;
+let uid=0,th=null,i=0,score=0,res=[],answered=false,firstOk=false;
 
+const K="#33281f",SW=3.6;
+
+const st=`stroke="${K}" stroke-width="${SW}" stroke-linejoin="round" stroke-linecap="round"`;
 function face(cx,ey,dx,my,mood,noMouth){
-  const k="#5a2d1a";
-  const eyes=mood==="happy"?`<path d="M${cx-dx-5} ${ey+1} Q${cx-dx} ${ey-5} ${cx-dx+5} ${ey+1} M${cx+dx-5} ${ey+1} Q${cx+dx} ${ey-5} ${cx+dx+5} ${ey+1}" fill="none" stroke="${k}" stroke-width="3.5" stroke-linecap="round"/>`
-    :`<circle cx="${cx-dx}" cy="${ey}" r="4.5" fill="${k}"/><circle cx="${cx+dx}" cy="${ey}" r="4.5" fill="${k}"/><circle cx="${cx-dx+1.5}" cy="${ey-1.5}" r="1.4" fill="#fff"/><circle cx="${cx+dx+1.5}" cy="${ey-1.5}" r="1.4" fill="#fff"/>`;
-  const m=mood==="happy"?`M${cx-10} ${my-2} Q${cx} ${my+10} ${cx+10} ${my-2}`:mood==="sad"?`M${cx-9} ${my+4} Q${cx} ${my-5} ${cx+9} ${my+4}`:`M${cx-7} ${my} Q${cx} ${my+4} ${cx+7} ${my}`;
-  const cheeks=`<ellipse cx="${cx-dx-10}" cy="${ey+12}" rx="7" ry="4.5" fill="#ff8fa8" opacity=".75"/><ellipse cx="${cx+dx+10}" cy="${ey+12}" rx="7" ry="4.5" fill="#ff8fa8" opacity=".75"/>`;
-  if(noMouth)return eyes+cheeks;
-  return eyes+cheeks+`<path d="${m}" fill="none" stroke="${k}" stroke-width="3.5" stroke-linecap="round"/>`;
+  let e=mood==="happy"?`<path d="M${cx-dx-5} ${ey+1} Q${cx-dx} ${ey-5} ${cx-dx+5} ${ey+1} M${cx+dx-5} ${ey+1} Q${cx+dx} ${ey-5} ${cx+dx+5} ${ey+1}" fill="none" ${st}/>`
+   :`<circle cx="${cx-dx}" cy="${ey}" r="3.6" fill="${K}"/><circle cx="${cx+dx}" cy="${ey}" r="3.6" fill="${K}"/>`;
+  const hatch=x=>`<path d="M${x-6} ${ey+14} l4 -6 M${x-1} ${ey+14} l4 -6 M${x+4} ${ey+14} l4 -6" stroke="#f0609a" stroke-width="2.2" stroke-linecap="round"/>`;
+  e+=hatch(cx-dx-9)+hatch(cx+dx+9);
+  if(noMouth)return e;
+  const m=mood==="happy"?`M${cx-7} ${my-2} Q${cx} ${my+8} ${cx+7} ${my-2}`:mood==="sad"?`M${cx-7} ${my+3} Q${cx} ${my-4} ${cx+7} ${my+3}`:`M${cx-5} ${my} Q${cx} ${my+5} ${cx+5} ${my}`;
+  return e+`<path d="${m}" fill="none" ${st}/>`;
 }
-const spark=`<g fill="#ffd35c"><path d="M30 80 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z"/><path d="M168 62 l2.5 5.5 5.5 2.5 -5.5 2.5 -2.5 5.5 -2.5 -5.5 -5.5 -2.5 5.5 -2.5z"/></g>`;
-const drop=x=>`<path d="M${x} 150 Q${x-5} 158 ${x} 162 Q${x+5} 158 ${x} 150Z" fill="#8fd0ff"/>`;
-const heart=(x,y,s,o)=>`<path transform="translate(${x} ${y}) scale(${s})" opacity="${o}" d="M0 4 C0 -2 -8 -2 -8 3 C-8 8 0 11 0 14 C0 11 8 8 8 3 C8 -2 0 -2 0 4Z" fill="#ff8fa8"/>`;
+const spark=`<g fill="#ffd35c" ${st} stroke-width="2.4"><path d="M30 80 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z"/><path d="M170 60 l2.5 5.5 5.5 2.5 -5.5 2.5 -2.5 5.5 -2.5 -5.5 -5.5 -2.5 5.5 -2.5z"/></g>`;
+const drop=(x,y)=>`<path d="M${x} ${y} Q${x-5} ${y+8} ${x} ${y+12} Q${x+5} ${y+8} ${x} ${y}Z" fill="#a8dcff" ${st} stroke-width="2.4"/>`;
+const heart=(x,y,s)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 4 C0 -2 -8 -2 -8 3 C-8 8 0 11 0 14 C0 11 8 8 8 3 C8 -2 0 -2 0 4Z" fill="#f6a3c4" stroke="${K}" stroke-width="${SW/s}" stroke-linejoin="round"/>`;
+const wrap=(inner)=>inner;
 
 function pot(n,N,mood){
   const h=Math.min(18+n*14,128),top=150-h;let lv="";
-  for(let k=0;k<n;k++){const y=132-k*13.5,L=k%2===0,x=L?86:114,r=L?-28:28;
-    lv+=`<ellipse cx="${x}" cy="${y}" rx="15" ry="7.5" fill="#5fae4e" transform="rotate(${r} ${x} ${y})"/>`;}
-  const top2=n>=N?`<g transform="translate(100 ${top-6})">${[0,72,144,216,288].map(a=>`<ellipse cx="0" cy="-12" rx="8" ry="12" fill="#ff8fa8" transform="rotate(${a})"/>`).join("")}<circle r="8" fill="#ffd35c"/></g>`
-    :`<ellipse cx="94" cy="${top+2}" rx="9" ry="5" fill="#5fae4e" transform="rotate(-35 94 ${top+2})"/><ellipse cx="106" cy="${top+2}" rx="9" ry="5" fill="#5fae4e" transform="rotate(35 106 ${top+2})"/>`;
-  return `<ellipse cx="100" cy="214" rx="56" ry="7" fill="var(--line)"/>${mood==="happy"?spark:""}
-  <g class="sway"><path d="M100 150 L100 ${top}" stroke="#3f8f36" stroke-width="5" stroke-linecap="round"/>${lv}${top2}</g>
-  <path d="M56 152 H144 L134 208 Q133 212 128 212 H72 Q67 212 66 208 Z" fill="#f08a5d"/><rect x="50" y="142" width="100" height="18" rx="9" fill="#f6a57f"/>
-  ${face(100,173,15,187,mood)}${mood==="sad"?drop(138):""}`;
+  for(let k=0;k<n;k++){const y=132-k*13.5,L=k%2===0,x=L?85:115,r=L?-28:28;
+    lv+=`<ellipse cx="${x}" cy="${y}" rx="14" ry="7.5" fill="#9ee0a0" ${st} stroke-width="3" transform="rotate(${r} ${x} ${y})"/>`;}
+  const tip=n>=N?`<g transform="translate(100 ${top-8})">${[0,72,144,216,288].map(a=>`<ellipse cx="0" cy="-12" rx="8" ry="12" fill="#f6a3c4" ${st} stroke-width="3" transform="rotate(${a})"/>`).join("")}<circle r="7" fill="#ffd35c" ${st} stroke-width="3"/></g>`
+    :`<ellipse cx="93" cy="${top+1}" rx="9" ry="5" fill="#9ee0a0" ${st} stroke-width="3" transform="rotate(-35 93 ${top+1})"/><ellipse cx="107" cy="${top+1}" rx="9" ry="5" fill="#9ee0a0" ${st} stroke-width="3" transform="rotate(35 107 ${top+1})"/>`;
+  return wrap(`<ellipse cx="100" cy="218" rx="52" ry="6" fill="#eadfc6"/>${mood==="happy"?spark:""}
+  <path d="M100 152 L100 ${top}" ${st} fill="none"/>${lv}${tip}
+  <path d="M84 206 v12 h-7 M116 206 v12 h7" fill="none" ${st}/>
+  <path d="M60 172 q-14 2 -18 16 M140 172 q14 2 18 16" fill="none" ${st}/>
+  <path d="M58 152 H142 L133 204 Q132 209 126 209 H74 Q68 209 67 204 Z" fill="#f9a46b"/>
+  <path d="M126 156 H140 L131 205 Q130 209 124 209 H118 Z" fill="#ec8650" opacity=".6"/>
+  <path d="M58 152 H142 L133 204 Q132 209 126 209 H74 Q68 209 67 204 Z" fill="none" ${st}/>
+  <rect x="52" y="142" width="96" height="18" rx="8" fill="#fbbf94" ${st}/>
+  ${face(100,175,14,189,mood)}${mood==="sad"?drop(140,154):""}`);
 }
 function house(n,N,mood){
-  let w="";for(let k=0;k<N;k++){const c=k%4,r=Math.floor(k/4),x=55+c*24,y=106+r*24,on=k<n;
-    w+=`<rect x="${x}" y="${y}" width="18" height="17" rx="3" fill="${on?"#ffd35c":"#5f7386"}"/>${on?`<rect x="${x}" y="${y}" width="18" height="17" rx="3" fill="#fff3b0" opacity=".5"/>`:""}<path d="M${x+9} ${y} V${y+17} M${x} ${y+8.5} H${x+18}" stroke="#2f4560" stroke-width="1.6"/>`;}
-  const smoke=n>=N?heart(138,38,1.1,1)+heart(151,22,.8,.85)+heart(136,10,.6,.65):`<circle cx="138" cy="40" r="5" fill="var(--line)"/><circle cx="146" cy="30" r="4" fill="var(--line)" opacity=".7"/>`;
-  return `<ellipse cx="100" cy="214" rx="66" ry="7" fill="var(--line)"/>${mood==="happy"?spark:""}${smoke}
-  <rect x="130" y="50" width="17" height="34" rx="3" fill="#c9604a"/>
-  <rect x="45" y="94" width="110" height="114" rx="12" fill="#8cc4ec"/>
-  <path d="M34 102 L100 44 L166 102 Q168 106 163 106 H37 Q32 106 34 102Z" fill="#e8705a"/>
-  ${w}${face(100,168,15,184,mood)}
-  <rect x="88" y="190" width="24" height="18" rx="10" fill="#3d86cf" opacity=".5"/>${mood==="sad"?drop(150):""}`;
+  let w="";for(let k=0;k<N;k++){const c=k%4,r=Math.floor(k/4),x=56+c*23,y=108+r*23,on=k<n;
+    w+=`<rect x="${x}" y="${y}" width="17" height="16" rx="3" fill="${on?"#ffe07a":"#6f7f92"}" ${st} stroke-width="2.6"/><path d="M${x+8.5} ${y} V${y+16} M${x} ${y+8} H${x+17}" stroke="${K}" stroke-width="1.8"/>`;}
+  const smoke=n>=N?heart(140,36,1.1)+heart(154,18,.8)+heart(138,6,.6):`<circle cx="140" cy="40" r="5" fill="#fff" ${st} stroke-width="2.4"/><circle cx="150" cy="28" r="3.5" fill="#fff" ${st} stroke-width="2.2"/>`;
+  return wrap(`<ellipse cx="100" cy="218" rx="60" ry="6" fill="#eadfc6"/>${mood==="happy"?spark:""}${smoke}
+  <rect x="131" y="52" width="16" height="34" rx="3" fill="#e8806a" ${st}/>
+  <path d="M84 206 v12 h-7 M116 206 v12 h7" fill="none" ${st}/>
+  <path d="M48 168 q-14 2 -16 16 M152 168 q14 2 16 16" fill="none" ${st}/>
+  <rect x="48" y="96" width="104" height="112" rx="12" fill="#8cc4f5"/>
+  <path d="M134 98 H140 Q152 98 152 110 V196 Q152 208 140 208 H128 Z" fill="#6ea9e0" opacity=".7"/>
+  <rect x="48" y="96" width="104" height="112" rx="12" fill="none" ${st}/>
+  <path d="M36 104 L100 46 L164 104 Q166 108 161 108 H39 Q34 108 36 104Z" fill="#f9a46b" ${st}/>
+  ${w}${face(100,160,14,174,mood)}
+  <path d="M91 208 V199 Q91 191 100 191 Q109 191 109 199 V208" fill="#c3aef0" ${st} stroke-width="3"/>${mood==="sad"?drop(148,148):""}`);
 }
 function egg(n,N,mood){
-  const C=[[78,82],[118,70],[98,60],[64,112],[134,106],[88,100],[116,96],[70,135],[130,132]];
+  const C=[[80,84],[118,72],[98,62],[66,114],[132,108],[88,102],[114,96],[72,136]];
   if(n>=N){
-    return `<ellipse cx="100" cy="214" rx="60" ry="7" fill="var(--line)"/>${spark}
-    <g class="sway"><circle cx="100" cy="118" r="48" fill="#ffd35c"/>
-    <path d="M62 82 L72 66 L84 80 L96 62 L108 80 L120 64 L132 80 L140 86 Q120 58 100 58 Q78 58 62 82Z" fill="#fff3d6" stroke="#d9c49a" stroke-width="2"/>
-    <ellipse cx="54" cy="124" rx="12" ry="18" fill="#f5c443" transform="rotate(25 54 124)"/><ellipse cx="146" cy="124" rx="12" ry="18" fill="#f5c443" transform="rotate(-25 146 124)"/>
-    ${face(100,110,15,138,mood,true)}<path d="M91 124 Q100 118 109 124 L100 131Z" fill="#f08a5d"/><path d="M93 130 L107 130 L100 137Z" fill="#e07040"/></g>
-    <path d="M44 150 L58 138 L72 152 L86 136 L100 152 L114 136 L128 152 L142 138 L156 150 Q156 210 100 210 Q44 210 44 150Z" fill="#fff3d6" stroke="#d9c49a" stroke-width="2.5"/>`;
+    return wrap(`<ellipse cx="100" cy="218" rx="56" ry="6" fill="#eadfc6"/>${spark}
+    <circle cx="100" cy="118" r="46" fill="#f2cc5e"/><path d="M128 84 A46 46 0 0 1 128 152 Q140 118 128 84Z" fill="#e3b440" opacity=".7"/><circle cx="100" cy="118" r="46" fill="none" ${st}/>
+    <path d="M66 84 L74 68 L86 80 L98 62 L110 80 L122 66 L134 84 Q118 64 100 64 Q80 64 66 84Z" fill="#fff6e2" ${st}/>
+    <path d="M58 116 q-14 4 -14 18 q10 -2 16 -8 M142 116 q14 4 14 18 q-10 -2 -16 -8" fill="#f2cc5e" ${st}/>
+    ${face(100,110,15,0,mood,true)}<path d="M91 122 Q100 116 109 122 L100 129Z" fill="#f9a46b" ${st} stroke-width="2.6"/><path d="M93 128 L107 128 L100 135Z" fill="#ec8650" ${st} stroke-width="2.6"/>
+    <path d="M86 206 v12 h-7 M114 206 v12 h7" fill="none" ${st}/>
+    <path d="M46 150 L58 138 L72 152 L86 136 L100 152 L114 136 L128 152 L142 138 L154 150 Q154 208 100 208 Q46 208 46 150Z" fill="#fff6e2" ${st}/>`);
   }
-  let cr="";for(let k=0;k<n;k++){const[x,y]=C[k%C.length];cr+=`<path d="M${x} ${y} l6 6 l-5 6 l7 6" fill="none" stroke="#a88a5a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`;}
-  return `<ellipse cx="100" cy="214" rx="54" ry="7" fill="var(--line)"/>${mood==="happy"?spark:""}
-  <g class="sway"><ellipse cx="100" cy="134" rx="60" ry="76" fill="#fff3d6" stroke="#d9c49a" stroke-width="2.5"/>
-  <ellipse cx="76" cy="96" rx="10" ry="18" fill="#fff" opacity=".6" transform="rotate(20 76 96)"/>
-  ${cr}${face(100,150,16,168,mood)}</g>${mood==="sad"?drop(150):""}`;
+  let cr="";for(let k=0;k<n;k++){const[x,y]=C[k%C.length];cr+=`<path d="M${x} ${y} l6 6 l-5 6 l7 6" fill="none" ${st} stroke-width="2.8"/>`;}
+  return wrap(`<ellipse cx="100" cy="218" rx="50" ry="6" fill="#eadfc6"/>${mood==="happy"?spark:""}
+  <path d="M86 202 v16 h-7 M114 202 v16 h7" fill="none" ${st}/>
+  <path d="M44 150 q-14 2 -16 16 M156 150 q14 2 16 16" fill="none" ${st}/>
+  <ellipse cx="100" cy="132" rx="58" ry="74" fill="#fff1d0"/>
+  <path d="M120 64 Q158 90 158 132 Q158 190 112 205 Q146 170 140 120 Q136 86 120 64Z" fill="#f2dca8" opacity=".8"/>
+  <ellipse cx="100" cy="132" rx="58" ry="74" fill="none" ${st}/>
+  ${cr}${face(100,148,15,164,mood)}${mood==="sad"?drop(150,140):""}`);
 }
 function pig(n,N,mood){
   let c="";const gap=Math.min(19,150/N),x0=100-gap*(N-1)/2;
-  for(let k=0;k<N;k++){const x=x0+k*gap,on=k<n;c+=`<circle cx="${x}" cy="226" r="6.5" fill="${on?"#ffd35c":"none"}" stroke="${on?"#d9a520":"var(--soft)"}" stroke-width="2" stroke-dasharray="${on?"0":"3 3"}"/>`;}
-  const crown=n>=N?`<path d="M80 68 L86 52 L94 62 L100 48 L106 62 L114 52 L120 68Z" fill="#ffd35c" stroke="#d9a520" stroke-width="2"/>`:`<circle cx="100" cy="62" r="9" fill="#ffd35c" stroke="#d9a520" stroke-width="2" opacity="${n?1:0}"/>`;
-  return `<ellipse cx="100" cy="206" rx="64" ry="7" fill="var(--line)"/>${mood==="happy"?spark:""}${crown}
-  <path d="M52 96 L60 70 L80 88Z M148 96 L140 70 L120 88Z" fill="#ff9fb4"/>
-  <rect x="58" y="176" width="18" height="26" rx="8" fill="#ff9fb4"/><rect x="124" y="176" width="18" height="26" rx="8" fill="#ff9fb4"/>
-  <ellipse cx="100" cy="138" rx="72" ry="56" fill="#ffb3c4"/>
-  <rect x="86" y="84" width="28" height="7" rx="3.5" fill="#c9607a"/>
-  <path d="M171 132 q12 -6 8 6 q-4 8 6 6" fill="none" stroke="#ff9fb4" stroke-width="4" stroke-linecap="round"/>
+  for(let k=0;k<N;k++){const x=x0+k*gap,on=k<n;c+=`<circle cx="${x}" cy="228" r="6.5" fill="${on?"#ffd35c":"none"}" stroke="${on?K:"#b9a888"}" stroke-width="${on?2.6:2}" stroke-dasharray="${on?"0":"3 3"}"/>`;}
+  const crown=n>=N?`<path d="M80 70 L86 52 L94 62 L100 48 L106 62 L114 52 L120 70Z" fill="#ffd35c" ${st} stroke-width="3"/>`:(n?`<circle cx="100" cy="64" r="8" fill="#ffd35c" ${st} stroke-width="3"/>`:"");
+  return wrap(`<ellipse cx="100" cy="208" rx="60" ry="6" fill="#eadfc6"/>${mood==="happy"?spark:""}${crown}
+  <path d="M56 98 L62 72 L82 88Z M144 98 L138 72 L118 88Z" fill="#f6a3c4" ${st}/>
+  <path d="M68 178 v24 h-6 M90 186 v18 M110 186 v18 M132 178 v24 h6" fill="none" ${st}/>
+  <path d="M170 134 q12 -8 10 4 q-2 10 8 6" fill="none" ${st}/>
+  <ellipse cx="100" cy="138" rx="70" ry="54" fill="#f6a3c4"/>
+  <path d="M140 92 Q170 112 170 140 Q168 176 128 190 Q158 160 152 130 Q148 104 140 92Z" fill="#ea86ad" opacity=".7"/>
+  <ellipse cx="100" cy="138" rx="70" ry="54" fill="none" ${st}/>
+  <rect x="86" y="86" width="28" height="7" rx="3.5" fill="${K}"/>
   ${face(100,124,24,170,mood)}
-  <ellipse cx="100" cy="148" rx="20" ry="13" fill="#ff8fa8"/><ellipse cx="93" cy="148" rx="3.5" ry="5" fill="#c9607a"/><ellipse cx="107" cy="148" rx="3.5" ry="5" fill="#c9607a"/>
-  ${mood==="sad"?drop(160):""}${c}`;
+  <ellipse cx="100" cy="149" rx="19" ry="12" fill="#f48fb5" ${st} stroke-width="3"/><ellipse cx="93" cy="149" rx="3" ry="4.5" fill="${K}"/><ellipse cx="107" cy="149" rx="3" ry="4.5" fill="${K}"/>
+  ${mood==="sad"?drop(176,96):""}<g class="meter">${c}</g>`,240);
 }
 const DRAW={pot,house,egg,pig};
-const think=`<g class="think" aria-hidden="true"><text x="150" y="44" font-family="Jua,sans-serif" font-size="34" fill="var(--a,var(--acc))">?</text><text x="172" y="24" font-family="Jua,sans-serif" font-size="20" fill="var(--a,var(--acc))" opacity=".7">?</text><path d="M44 40 q-14 -6 -8 -18 q8 -12 18 -2 q6 8 -4 12" fill="none" stroke="var(--soft)" stroke-width="3" stroke-linecap="round"/><path d="M46 28 l4 6 l-7 1" fill="none" stroke="var(--soft)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26" cy="54" r="3" fill="var(--soft)"/><circle cx="18" cy="64" r="2" fill="var(--soft)"/></g>`;
-const svg=(t,n,mood)=>`<svg viewBox="0 0 200 ${t.char==="pig"?240:225}" role="img" aria-label="${esc(t.unit)} ${n}개"><g class="body">${DRAW[t.char](n,t.q.length,mood)}</g>${think}</svg>`;
+const think=`<g class="think" aria-hidden="true"><text x="150" y="44" font-family=""Do Hyeon",sans-serif" font-size="34" fill="var(--a,var(--acc))">?</text><text x="172" y="24" font-family=""Do Hyeon",sans-serif" font-size="20" fill="var(--a,var(--acc))" opacity=".7">?</text><path d="M44 40 q-14 -6 -8 -18 q8 -12 18 -2 q6 8 -4 12" fill="none" stroke="var(--soft)" stroke-width="3" stroke-linecap="round"/><path d="M46 28 l4 6 l-7 1" fill="none" stroke="var(--soft)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26" cy="54" r="3" fill="var(--soft)"/><circle cx="18" cy="64" r="2" fill="var(--soft)"/></g>`;
+const svg=(t,n,mood)=>{let inner=DRAW[t.char](n,t.q.length,mood);const id="w"+(uid++);
+  const sh=(inner.match(/<ellipse[^>]*fill="#eadfc6"\/>/)||[""])[0];inner=inner.replace(sh,"");
+  const mt=(inner.match(/<g class="meter">[\s\S]*?<\/g>/)||[""])[0];inner=inner.replace(mt,"");
+  return `<svg viewBox="0 0 200 ${t.char==="pig"?240:225}" overflow="visible" data-m="${mood}" role="img" aria-label="${esc(t.unit)} ${n}개"><defs><filter id="${id}"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter></defs><g class="sh">${sh}</g><g class="bd"><g filter="url(#${id})">${inner}</g></g>${mt}${think}</svg>`;};
 function setChar(mood){
   const el=document.getElementById("char");el.innerHTML=svg(th,score,mood);
   el.classList.toggle("tilt",th.char==="house"&&mood==="sad");
@@ -432,18 +492,64 @@ function home(){
   app.innerHTML=`<header class="hero"><h1>어른력 퀴즈</h1><p>나는 좋은 어른으로 자라고 있을까?</p></header>
   <div class="themes">${T.map(t=>`<button class="tcard" data-id="${t.id}" style="--a:${t.acc}">${svg(t,Math.ceil(t.q.length/2),"calm")}<h2>${esc(t.name)}</h2><p>${esc(t.sub)}</p><span class="n">${t.q.length}문제</span></button>`).join("")}</div>
   <p class="note">엄마 아빠께: 정답 맞히기보다 "너라면 실제로 어떻게 할 것 같아?"를 같이 이야기하는 데 써 주세요. 틀린 답을 골라도 혼내지 않기가 이 퀴즈의 유일한 규칙이에요.</p>`;
+  app.insertAdjacentHTML("beforeend",msgBox());
   app.querySelectorAll(".tcard").forEach(b=>b.addEventListener("click",()=>{location.hash=b.dataset.id;}));
+  bindMsg();
   window.scrollTo(0,0);
+}
+const jb=w=>{const c=w.charCodeAt(w.length-1)-0xAC00;return c>=0&&c<=11171&&c%28!==0};
+const ga=w=>w+(jb(w)?"이가":"가"),rang=w=>w+(jb(w)?"이랑":"랑");
+const SITE="https://creamkang.github.io/almost-grown-up/";
+const TPL=[
+ {k:"light",l:"가볍게 툭",f:(n,w,tl)=>`${n}, 심심할 때 해 봐. ${ga(w)} 만든 '어른력 퀴즈'인데 생각보다 은근 어려움 ㅋㅋ${tl}`},
+ {k:"dare",l:"도전장",f:(n,w,tl)=>`${n}, ${ga(w)} 만든 퀴즈에 도전장 보낸다.${tl} 만점 나오면 인정해 줄게. 몇 점 나왔는지 캡처해서 보내 줘.`},
+ {k:"bet",l:"같이 내기",f:(n,w,tl)=>`${n}, 주말에 ${rang(w)} 퀴즈 하나 풀래?${tl} 누가 더 많이 맞히나 내기하자. 진 사람이 설거지 😏`},
+ {k:"respect",l:"인정해 주기",f:(n,w,tl)=>`${n}, 요즘 보면 많이 컸다 싶어서 만들어 본 퀴즈야.${tl} 정답은 너도 다 알 거라 생각해. 그냥 재미로 해 봐.`},
+ {k:"result",l:"결과만 알려 줘",f:(n,w,tl)=>`${n},${tl} 퀴즈 풀고 몇 점인지만 알려 줘. 제일 애매했던 문제가 뭐였는지도 궁금함.`}
+];
+const LS=k=>{try{return localStorage.getItem("aq-"+k)||""}catch(e){return ""}};
+const SS=(k,v)=>{try{localStorage.setItem("aq-"+k,v)}catch(e){}};
+function msgBox(){
+  return `<section class="msg" aria-labelledby="mh"><h2 id="mh">아이에게 보낼 메시지 만들기</h2>
+  <p class="sub">엄마 아빠용이에요. 아이를 부르는 이름과 메시지를 고르면 퀴즈 링크가 들어간 문구가 만들어져요. 복사해서 문자나 카톡으로 직접 보내 주세요.</p>
+  <div class="row2"><div class="fld"><label for="mName">아이를 부르는 이름</label><input id="mName" maxlength="20" placeholder="예: 민준아, 우리 딸" autocomplete="off"></div>
+  <div class="fld"><label for="mWho">보내는 사람</label><select id="mWho"><option>엄마</option><option>아빠</option><option>이모</option><option>삼촌</option><option>할머니</option><option>할아버지</option></select></div></div>
+  <div class="fld"><label for="mTheme">보낼 퀴즈</label><select id="mTheme"><option value="">전체 (테마 고르기 화면)</option>${T.map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join("")}</select></div>
+  <div class="fld"><span>메시지 종류</span><div class="chips" role="group" aria-label="메시지 종류">${TPL.map((t,i)=>`<button type="button" class="chip" data-k="${t.k}" aria-pressed="${i===0}">${t.l}</button>`).join("")}</div></div>
+  <div class="fld"><label for="mOut">완성된 메시지 <small style="color:var(--soft)">(직접 고쳐도 돼요)</small></label><textarea id="mOut"></textarea></div>
+  <div class="copyrow"><button class="btn" id="mCopy" type="button">메시지 복사하기</button><span class="ok" id="mOk" role="status">복사됐어요! 문자나 카톡에 붙여 넣으세요.</span></div>
+  <p class="priv">입력한 이름은 어디로도 전송되지 않고, 다음에 편하게 쓰도록 이 기기에만 기억돼요.</p></section>`;
+}
+function bindMsg(){
+  const $=id=>document.getElementById(id),name=$("mName"),who=$("mWho"),th=$("mTheme"),out=$("mOut");
+  let tk=LS("tpl");if(!TPL.some(x=>x.k===tk))tk="light";
+  name.value=LS("name");if(LS("who"))who.value=LS("who");
+  const chips=[...document.querySelectorAll(".chip")];
+  const mark=()=>chips.forEach(c=>c.setAttribute("aria-pressed",c.dataset.k===tk));
+  const make=()=>{const n=name.value.trim()||"우리 아이",w=who.value,t=T.find(x=>x.id===th.value);
+    const base=/github\.io$/.test(location.hostname)?location.origin+location.pathname:SITE;
+    const link=base+(t?"#"+t.id:"");
+    out.value=(TPL.find(x=>x.k===tk)||TPL[0]).f(n,w,t?` 이번 건 '${t.name}' 편.`:"")+"\n"+link;
+    SS("name",name.value.trim());SS("who",w);SS("tpl",tk);};
+  mark();make();
+  [name,who,th].forEach(el=>el.addEventListener("input",make));
+  chips.forEach(c=>c.addEventListener("click",()=>{tk=c.dataset.k;mark();make();}));
+  $("mCopy").addEventListener("click",async()=>{
+    let ok=false;
+    try{await navigator.clipboard.writeText(out.value);ok=true}catch(e){}
+    if(!ok){out.focus();out.select();try{ok=document.execCommand("copy")}catch(e){}}
+    const m=$("mOk");m.textContent=ok?"복사됐어요! 문자나 카톡에 붙여 넣으세요.":"글상자를 길게 눌러 직접 복사해 주세요.";m.classList.add("on");clearTimeout(m._t);m._t=setTimeout(()=>m.classList.remove("on"),2600);
+  });
 }
 function start(t){
   th=t;i=0;score=0;res=[];
   document.documentElement.style.setProperty("--acc",t.acc);
-  app.innerHTML=`<div class="stage"><div class="charbox"><div id="char" class="pet" title="쓰다듬어 보세요"></div><div class="count" id="count"></div></div><section class="panel" id="panel"></section></div>`;
+  app.innerHTML=`<nav class="topbar"><button class="back" id="back">← 테마 고르기</button><span class="crumb">어른력 퀴즈 · ${esc(t.name)}</span></nav><div class="stage"><div class="charbox"><div id="char" class="pet" title="쓰다듬어 보세요"></div><div class="count" id="count"></div></div><section class="panel" id="panel"></section></div>`;
   setChar("calm");
   const ch=document.getElementById("char");
   ch.addEventListener("pointerdown",()=>{ch.classList.add("ponder");clearTimeout(ch._t);ch._t=setTimeout(()=>ch.classList.remove("ponder"),1600);});
   const p=document.getElementById("panel");
-  p.innerHTML=`<button class="back" id="back">← 테마 고르기</button><br><span class="tag">어른력 퀴즈</span><h1>${esc(t.name)}</h1>
+  p.innerHTML=`<span class="tag">어른력 퀴즈</span><h1>${esc(t.name)}</h1>
   <p class="lead intro">${esc(t.intro)}</p>
   ${t.how?`<p class="lead">${t.q.length}가지 상황이 나와요. ${esc(t.how)}</p>`:""}
   <div class="btns"><button class="btn" id="go">시작하기</button></div>`;
